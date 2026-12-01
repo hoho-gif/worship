@@ -329,7 +329,7 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
   border-bottom: 2px solid var(--gold-line);
 }
 
-.order-section h2 > .annotation{
+.order-section h2 > .annotation:has(.annotation-label){
   display: flex;
   width: max-content;
   max-width: 100%;
@@ -338,7 +338,7 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
   letter-spacing: 0;
 }
 
-.rubric > .annotation{
+.rubric > .annotation:has(.annotation-label){
   display: flex;
   width: max-content;
   max-width: 100%;
@@ -439,6 +439,17 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
   max-width: 100%;
   margin-top: 0.15em;
   justify-self: end;
+}
+
+.annotation-aligned:has(> .annotation:not(:has(.annotation-label))){
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
+.annotation-aligned:has(> .annotation:not(:has(.annotation-label))) > .annotation{
+  margin-top: 0;
+  justify-self: auto;
 }
 
 
