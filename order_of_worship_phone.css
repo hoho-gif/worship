@@ -334,6 +334,7 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
   width: max-content;
   max-width: 100%;
   margin-top: 0.25em;
+  margin-left: auto;
   letter-spacing: 0;
 }
 
@@ -342,6 +343,7 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
   width: max-content;
   max-width: 100%;
   margin-top: 0.15em;
+  margin-left: auto;
 }
 
 .info-button{
@@ -436,6 +438,7 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
   width: max-content;
   max-width: 100%;
   margin-top: 0.15em;
+  justify-self: end;
 }
 
 
