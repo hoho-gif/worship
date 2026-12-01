@@ -329,6 +329,21 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
   border-bottom: 2px solid var(--gold-line);
 }
 
+.order-section h2 > .annotation{
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 0.25em;
+  letter-spacing: 0;
+}
+
+.rubric > .annotation{
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 0.15em;
+}
+
 .info-button{
   display: inline-grid;
   place-items: center;
@@ -408,14 +423,19 @@ html.scroll-controls-idle-hidden .font-size-toggle:focus-within{
 }
 
 .annotation-aligned{
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35em;
 }
 
 .annotation-aligned .response-text{
-  flex: 1 1 auto;
   min-width: 0;
+}
+
+.annotation-aligned > .annotation{
+  width: max-content;
+  max-width: 100%;
+  margin-top: 0.15em;
 }
 
 
