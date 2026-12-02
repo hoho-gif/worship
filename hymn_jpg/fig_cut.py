@@ -6,6 +6,9 @@ from pathlib import Path
 from PIL import Image
 
 
+MIN_CONTENT_PIXELS_PER_COLUMN = 5
+
+
 def crop_image(image_path: Path, output_path: Path, padding: int, threshold: int) -> bool:
     with Image.open(image_path) as image:
         gray = image.convert("L")
@@ -18,14 +21,23 @@ def crop_image(image_path: Path, output_path: Path, padding: int, threshold: int
 
         left, top, right, bottom = bounds
         mask_data = content_mask.tobytes()
+        leftmost_content = next(
+            (
+                x
+                for x in range(image.width)
+                if mask_data[x::image.width].count(255) >= MIN_CONTENT_PIXELS_PER_COLUMN
+            ),
+            left,
+        )
         rightmost_content = next(
             (
                 x
                 for x in range(image.width - 1, -1, -1)
-                if mask_data[x::image.width].count(255) >= 5
+                if mask_data[x::image.width].count(255) >= MIN_CONTENT_PIXELS_PER_COLUMN
             ),
             right - 1,
         )
+        left = leftmost_content
         right = rightmost_content + 1
         crop_bounds = (
             max(0, left - padding),
