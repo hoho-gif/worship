@@ -614,6 +614,8 @@ rt{
 
   font-size: 1rem;
 
+  min-height: 1.85em;
+
   color: var(--gold-deep);
 
   letter-spacing: 0.05em;
@@ -632,10 +634,8 @@ rt{
     長い曲名などでもはみ出さない
   */
   overflow-wrap: anywhere;
-}
 
-.song-info:empty{
-  display: none;
+  scroll-margin-top: 1.5rem;
 }
 
 
